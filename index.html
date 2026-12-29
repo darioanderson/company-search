@@ -14,18 +14,26 @@
 
           <form id="company-search" role="search" aria-label="Company search">
             <label for="company-query">Company name or number</label>
-            <div class="search-field">
-              <span class="search-icon" aria-hidden="true"></span>
-              <input
-                id="company-query"
-                name="q"
-                type="search"
-                placeholder="e.g. Manthan Logistics"
-                aria-describedby="search-help"
-                autocomplete="off"
-                spellcheck="false"
-              >
-              <button type="button" class="clear-button" id="clear-query" aria-label="Clear search" hidden>Clear</button>
+            <div class="search-entry">
+              <div class="search-field">
+                <span class="search-icon" aria-hidden="true"></span>
+                <input
+                  id="company-query"
+                  name="q"
+                  type="search"
+                  placeholder="e.g. Manthan Logistics"
+                  aria-describedby="search-help"
+                  aria-controls="company-suggestions"
+                  autocomplete="off"
+                  spellcheck="false"
+                >
+                <button type="button" class="clear-button" id="clear-query" aria-label="Clear search" hidden>Clear</button>
+              </div>
+              <div class="company-suggestions" id="company-suggestions" role="group" aria-labelledby="suggestions-heading" hidden>
+                <p id="suggestions-heading">Suggested companies</p>
+                <div class="suggestion-options"></div>
+              </div>
+              <p class="visually-hidden" id="suggestions-announcement" aria-live="polite"></p>
             </div>
             <div class="examples" id="search-examples" aria-label="Example searches" role="group">
               <span>Examples</span>

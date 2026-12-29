@@ -78,6 +78,47 @@ label {
   box-shadow: 0 3px 8px #17243a0a;
 }
 
+.search-entry { position: relative; }
+
+.company-suggestions {
+  position: absolute;
+  z-index: 5;
+  inset: calc(100% + .5rem) 0 auto;
+  max-height: min(52vh, 22rem);
+  overflow: auto;
+  padding: .4rem;
+  border: 1px solid var(--line);
+  border-radius: .62rem;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 .45rem 1.2rem #17243a26;
+}
+
+#suggestions-heading {
+  padding: .25rem .55rem;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 650;
+}
+
+.suggestion-options { display: grid; }
+
+.suggestion-options button {
+  min-height: 2.6rem;
+  padding: .38rem .55rem;
+  border: 0;
+  border-radius: .35rem;
+  background: transparent;
+  color: var(--ink);
+  font-size: .9rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.suggestion-options button:hover,
+.suggestion-options button:focus-visible { background: var(--accent-soft); }
+.suggestion-options button:focus-visible { outline-offset: -3px; }
+
 .search-field:has(input:focus) { border-color: var(--accent); }
 
 .search-field:has(input:focus-visible) {

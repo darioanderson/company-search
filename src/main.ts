@@ -1,4 +1,5 @@
 import { loadCompanies, type Company } from "./data/loadCompanies";
+import { attachCompanySuggestions } from "./companySuggestions";
 import { formatIncorporationDate, formatPaidUpCapital } from "./formatCompanyDetails";
 import { getResultPage } from "./resultPage";
 import { nameHighlights } from "./nameHighlights";
@@ -356,18 +357,27 @@ showMore.addEventListener("click", () => {
 addBrowseButtons(document.querySelector("#browse-states")!, "state", browseOptions.stateOptions);
 addBrowseButtons(document.querySelector("#browse-statuses")!, "status", browseOptions.statusOptions);
 
+const suggestions = attachCompanySuggestions(input, companies.map(({ name }) => name), updateSearch);
+
+function updateWhileTyping() {
+  updateSearch();
+  suggestions.show();
+}
+
 input.addEventListener("input", (event) => {
-  if (!(event instanceof InputEvent && event.isComposing)) updateSearch();
+  if (!(event instanceof InputEvent && event.isComposing)) updateWhileTyping();
 });
-input.addEventListener("compositionend", updateSearch);
+input.addEventListener("compositionend", updateWhileTyping);
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
+  suggestions.hide();
   updateSearch();
 });
 
 clearButton.addEventListener("click", () => {
   input.value = "";
+  suggestions.hide();
   input.focus();
   updateSearch();
 });
@@ -375,6 +385,7 @@ clearButton.addEventListener("click", () => {
 for (const button of examples.querySelectorAll<HTMLButtonElement>("button[data-query]")) {
   button.addEventListener("click", () => {
     input.value = button.dataset.query ?? "";
+    suggestions.hide();
     input.focus();
     updateSearch();
   });
