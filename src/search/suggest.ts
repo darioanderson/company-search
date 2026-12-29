@@ -6,10 +6,14 @@ const suggestionLimit = 6;
 const orderBonus = 0.001;
 const firstWordFallbackScore = 0.35;
 
-type ScoredName = { name: string; score: number; usesFallback?: boolean };
+type ScoredName = { name: string; score: number; usesFallback?: boolean; firstWordPrefix?: boolean };
+
+function isRelevantWord(word: string): boolean {
+  return word.length > 0 && !ignoredWords.has(word);
+}
 
 function wordsOf(name: string): string[] {
-  return normalizeName(name).split(" ").filter((word) => word && !ignoredWords.has(word));
+  return normalizeName(name).split(" ").filter(isRelevantWord);
 }
 
 function similarity(typed: string, target: string): number {
@@ -85,9 +89,11 @@ export function createCompanySuggester(companyNames: readonly string[]) {
 
   return (input: string): string[] => {
     if (input.length > maxQueryLength) return [];
-    const terms = wordsOf(input);
+    const typedWords = normalizeName(input).split(" ");
+    const terms = typedWords.filter(isRelevantWord);
     if (!terms.length) return [];
 
+    const prefix = typedWords.length === 1 ? terms[0] : "";
     const wordScores = terms.map(() => new Map<string, number>());
     const matches: ScoredName[] = [];
     const families: ScoredName[] = [];
@@ -115,11 +121,15 @@ export function createCompanySuggester(companyNames: readonly string[]) {
         return scoresForTerm;
       });
       const score = bestAssignment(scores);
-      if (score > 0) matches.push({ name, score, usesFallback });
+      if (score > 0) {
+        const firstWordPrefix = Boolean(prefix) && words[0].startsWith(prefix);
+        matches.push({ name, score, usesFallback, firstWordPrefix });
+      }
     }
 
     return (matches.length ? matches : families)
       .sort((left, right) => Number(Boolean(left.usesFallback)) - Number(Boolean(right.usesFallback)) ||
+        Number(Boolean(right.firstWordPrefix)) - Number(Boolean(left.firstWordPrefix)) ||
         right.score - left.score || left.name.localeCompare(right.name))
       .slice(0, suggestionLimit)
       .map(({ name }) => name);

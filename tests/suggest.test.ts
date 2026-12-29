@@ -6,6 +6,29 @@ const suggest = createCompanySuggester(loadCompanies().map(({ name }) => name));
 
 describe("company name suggestions", () => {
   it.each([
+    ["c", /^Chandika /],
+    ["ch", /^Chandika /],
+    ["in", /^Indrayani /],
+    ["t", /^Tarangini /],
+    ["lo", /^Lotusfield /],
+    ["gie", /^Girnar /],
+  ])("keeps the expected first suggestion for %s", (query, expected) => {
+    expect(suggest(query)[0]).toMatch(expected);
+  });
+
+  it("keeps later-word matches below first-word prefixes for a one-word query", () => {
+    const examples = createCompanySuggester(["Aarohan Chemicals Limited", "Chandika Textiles Limited"]);
+    expect(examples("ch")).toEqual(["Chandika Textiles Limited", "Aarohan Chemicals Limited"]);
+  });
+
+  it("keeps score-based ordering when more than one word is typed", () => {
+    const names = ["Aarohan Ch Trading Limited", "Chandika Trading Limited"];
+    const examples = createCompanySuggester(names);
+    expect(examples("ch trading")).toEqual(names);
+    expect(examples("ch ltd")).toEqual(names);
+  });
+
+  it.each([
     ["genar", /^Girnar /],
     ["grnr", /^Girnar /],
     ["girnar f", /^Girnar Foods /],
