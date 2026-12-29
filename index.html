@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102748">
+    <title>Company search</title>
+  </head>
+  <body>
+    <main>
+      <header class="search-header">
+        <div class="content search-content">
+          <h1>Company search</h1>
+
+          <form id="company-search" role="search" aria-label="Company search">
+            <label for="company-query">Company name or number</label>
+            <div class="search-field">
+              <span class="search-icon" aria-hidden="true"></span>
+              <input
+                id="company-query"
+                name="q"
+                type="search"
+                placeholder="e.g. Manthan Logistics"
+                aria-describedby="search-help"
+                autocomplete="off"
+                spellcheck="false"
+              >
+              <button type="button" class="clear-button" id="clear-query" aria-label="Clear search" hidden>Clear</button>
+            </div>
+            <div class="examples" id="search-examples" aria-label="Example searches" role="group">
+              <span>Examples</span>
+              <button type="button" data-query="Manthan Logistics">Manthan Logistics</button>
+              <button type="button" data-query="Kaveria Trading">Kaveria Trading</button>
+              <button type="button" data-query="Everline Foods Pvt Ltd">Everline Foods Pvt Ltd</button>
+            </div>
+            <p id="search-help" class="search-help">Former names, partial names, and close spellings work too.</p>
+          </form>
+          <noscript><p>Enable JavaScript to search the company directory.</p></noscript>
+        </div>
+      </header>
+
+      <section class="content results-section" aria-label="Company directory">
+        <a class="back-to-browse" id="back-to-browse" href="#browse-directory" hidden>Back to browse</a>
+        <div class="results-header" id="results-header">
+          <div class="results-title">
+            <h2 id="results-heading" tabindex="-1">Search results</h2>
+            <p id="result-count" role="status" aria-atomic="true"></p>
+          </div>
+          <button type="button" class="filter-toggle" id="toggle-filters" aria-controls="result-filters" aria-expanded="false" hidden>
+            Filters &amp; sort
+            <span id="filter-tally" class="filter-tally" hidden></span>
+            <span class="filter-chevron" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="filters" id="result-filters" role="group" aria-label="Filter and sort results" hidden>
+          <div class="filter-field">
+            <label for="state-filter">State</label>
+            <select id="state-filter"></select>
+          </div>
+          <div class="filter-field">
+            <label for="status-filter">Status</label>
+            <select id="status-filter"></select>
+          </div>
+          <div class="result-actions">
+            <button type="button" class="filter-button" id="clear-filters" disabled>Clear filters</button>
+            <div class="filter-field sort-field">
+              <label for="sort-results">Sort by</label>
+              <select id="sort-results">
+                <option value="best-match" selected>Best match</option>
+                <option value="newest">Newest first</option>
+                <option value="capital">Highest paid-up capital</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="active-filters" id="active-filters" role="group" aria-label="Active filters" hidden>
+          <button type="button" class="filter-chip" id="remove-state-filter" hidden><span></span><span aria-hidden="true">×</span></button>
+          <button type="button" class="filter-chip" id="remove-status-filter" hidden><span></span><span aria-hidden="true">×</span></button>
+        </div>
+
+        <div id="browse-directory">
+          <div class="browse-grid">
+            <section class="empty-state browse-panel" aria-labelledby="browse-state-heading">
+              <h3 id="browse-state-heading">Browse by state</h3>
+              <div class="browse-options" id="browse-states"></div>
+            </section>
+            <section class="empty-state browse-panel" aria-labelledby="browse-status-heading">
+              <h3 id="browse-status-heading">Browse by status</h3>
+              <div class="browse-options" id="browse-statuses"></div>
+            </section>
+          </div>
+        </div>
+        <div class="empty-state" id="no-results" hidden>
+          <h3 id="query-notice-title"></h3>
+          <p id="query-notice-hint"></p>
+        </div>
+        <div class="empty-state" id="filtered-empty" hidden>
+          <h3 id="filtered-message"></h3>
+          <button type="button" class="filter-button" id="clear-empty-filters">Clear filters</button>
+        </div>
+
+        <ol class="result-list" id="result-list" role="list" hidden></ol>
+        <div class="more-results" id="more-results" hidden>
+          <p id="shown-results"></p>
+          <button type="button" class="filter-button" id="show-more" aria-controls="result-list">Show more</button>
+        </div>
+        <p id="copy-announcement" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
+      </section>
+    </main>
+
+    <template id="duplicate-group-template">
+      <li class="duplicate-group" role="presentation">
+        <div class="duplicate-heading">
+          <h3 class="duplicate-name"></h3>
+          <p class="duplicate-note"></p>
+        </div>
+        <ol class="duplicate-results" role="presentation"></ol>
+      </li>
+    </template>
+
+    <template id="result-template">
+      <li class="result" role="listitem">
+        <div class="company">
+          <h3 class="company-name"></h3>
+          <p class="duplicate-note" hidden></p>
+        </div>
+        <dl class="result-details">
+          <div>
+            <dt>State</dt>
+            <dd class="company-state"></dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd><span class="company-status"></span></dd>
+          </div>
+          <div>
+            <dt>Incorporated</dt>
+            <dd><time class="company-incorporated"></time></dd>
+          </div>
+          <div>
+            <dt>Paid-up capital</dt>
+            <dd class="company-capital"></dd>
+          </div>
+          <div class="match">
+            <dt>Matched by</dt>
+            <dd class="match-reason"></dd>
+            <dd class="former-name" hidden></dd>
+          </div>
+        </dl>
+        <div class="company-reference">
+          <dl class="company-id">
+            <dt>Company number</dt>
+            <dd><span class="company-number"></span></dd>
+          </dl>
+          <button type="button" class="copy-number">Copy</button>
+          <p class="copy-help" hidden>Number selected. Use your device’s copy command.</p>
+        </div>
+      </li>
+    </template>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
