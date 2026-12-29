@@ -6,6 +6,16 @@ This page helps chartered accountants, lawyers, and business owners find a compa
 
 You can search by company number, current name, or former name. You can also browse by state or status, combine filters, and sort by best match, date, or paid-up capital. Results explain why they matched and show the details needed to tell companies with the same name apart. They appear 20 at a time.
 
+## Screenshots
+
+**Desktop search results** for `Manthan Logistics`, with duplicate names grouped for comparison.
+
+![Desktop Manthan Logistics results with filters and a shared heading for duplicate company names](docs/screenshots/company-search-results.png)
+
+**Mobile suggestions** for `genar stel`, showing Girnar Steels as the first suggestion.
+
+![Mobile company search showing Girnar Steels suggestions for genar stel](docs/screenshots/company-search-suggestions-mobile.png)
+
 ## Run and test
 
 Install Node.js 24 and npm. Run these commands from the project folder.
@@ -71,15 +81,15 @@ For most search bugs, Codex wrote a failing test first and then fixed the code.
 
 ### What I found and changed
 
-- I asked for sorting by newest and by highest paid-up capital.
-- I questioned Claude's rule that blocked one-letter searches. Now one or two letters show companies whose names start with them.
-- I found that "genar" did not lead to Girnar, and asked for suggestions that check each word on its own.
-- I noticed that one wrong letter made every suggestion disappear. Now names that matched the earlier letters stay.
-- I asked Codex to fix three weak points in its own design: the tall header, hard-to-compare cards on phones, and an easy-to-miss duplicate-name note.
+- **Sorting.** I asked for **Newest first** and **Highest paid-up capital** so I could compare the same set of matches by incorporation date or capital.
+- **Search from the first letter.** I questioned the rule that blocked one-letter searches because people start typing before they know the whole name. One or two letters now match only the start of a current company name. From three letters on, search also looks inside names and ranks names that start with the query first.
+- **Suggestions for misspellings.** I found that `genar` did not lead to Girnar and asked for suggestions that compare each typed word separately. The dropdown now suggests Girnar for `genar` and Girnar Steels for `genar stel`.
+- **Keep suggestions after a typo.** I noticed that typing `man` showed Manthan, but adding an `x` made every suggestion disappear. When the regular rules give a word no score, the dropdown now checks the start of the company’s first word. That keeps Manthan visible for `manx` while giving stronger matches priority.
+- **Make the results easier to compare.** I asked Codex to shorten the desktop header, make duplicate records easier to compare on phones, and keep the duplicate-name note visible. The revised layout fits more results on screen and pins the note while you scroll through a group.
 
 ### How it was checked
 
-The project has 112 automated tests. Claude also ran misspelt versions of all 600 company names, tested old names, and checked the layout from phone to laptop sizes.
+The project has 116 automated tests. Claude also ran misspelt versions of all 600 company names, tested old names, and checked the layout from phone to laptop sizes.
 
 ### What it still can't do
 
@@ -87,4 +97,9 @@ Search results can miss a name with several spelling mistakes or an unfamiliar s
 
 ## Credits
 
-[uFuzzy](https://github.com/leeoniya/uFuzzy) inspired the filter, match information, and sort stages. [ItemsJS](https://github.com/itemsapi/itemsjs) inspired the separate filters and the browse counts. The project uses its own search and filter code. The suggestions are a simpler version of the idea in "Efficient Interactive Fuzzy Keyword Search" (Ji, Li, Li, and Feng, 2009).
+[uFuzzy](https://github.com/leeoniya/uFuzzy) inspired the filter, match information, and sort stages. [ItemsJS](https://github.com/itemsapi/itemsjs) inspired the separate filters and the browse counts. The project uses its own search and filter code.
+
+### Research on suggestions
+
+- Ji, Li, Li, and Feng (2009) describe fuzzy keyword search that returns matches as the user types. [Efficient Interactive Fuzzy Keyword Search (PDF)](https://dmice.ohsu.edu/bedricks/courses/cs655/pdf/readings/2009_Ji.pdf)
+- Chaudhuri and Kaushik (2009) use edit distance to study autocomplete that tolerates typing mistakes. [Extending Autocompletion to Tolerate Errors](https://www.microsoft.com/en-us/research/publication/extending-autocompletion-to-tolerate-errors/)

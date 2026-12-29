@@ -25,6 +25,9 @@ describe("company name suggestions", () => {
   });
 
   it.each([
+    ["bx", /^Bluepeak /],
+    ["gx", /^Girnar /],
+    ["kx foods", /^Kaveriya Foods /],
     ["gix", /^Girnar /],
     ["kavx", /^Kaveriya /],
     ["manx", /^Manthan /],
@@ -43,7 +46,7 @@ describe("company name suggestions", () => {
     expect(examples("manx")).toEqual([]);
   });
 
-  it.each(["google", "infosys", "tata steels", "qwerty foods"])("suggests nothing for %s", (query) => {
+  it.each(["xz", "google", "infosys", "tata steels", "qwerty foods"])("suggests nothing for %s", (query) => {
     expect(suggest(query)).toEqual([]);
   });
 

@@ -106,8 +106,8 @@ export function createCompanySuggester(companyNames: readonly string[]) {
           wordScores[index].set(word, score);
           return score;
         });
-        const prefixLength = term.length === 3 ? 2 : 3;
-        if (term.length >= 3 && !scoresForTerm.some((score) => score > 0) &&
+        const prefixLength = Math.min(term.length - 1, 3);
+        if (term.length >= 2 && !scoresForTerm.some((score) => score > 0) &&
           words[0].startsWith(term.slice(0, prefixLength))) {
           scoresForTerm[0] = firstWordFallbackScore;
           usesFallback = true;
