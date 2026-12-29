@@ -1,6 +1,6 @@
 # Company search
 
-**Live demo:** [Add the deployment URL here]
+**Live demo:** [Company search](https://company-search-pied-xi.vercel.app)
 
 This page helps chartered accountants, lawyers, and business owners find a company even when they know only part of its name or type it differently. It searches 600 fictional companies from `data/companies.csv` in the browser. There is no backend, and the data is not a live registry.
 
