@@ -585,7 +585,9 @@ mark {
   .results-section { padding-top: 1.15rem; }
   .filters { padding-block: .65rem; }
   .duplicate-results .result { padding-block: .45rem; }
+}
 
+@media (min-width: 75rem) {
   .result-list > .result {
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 2.6fr) auto;
     grid-template-areas: "name details reference";
@@ -597,11 +599,13 @@ mark {
 
   .result-list > .result .company-name { font-size: 1.06rem; }
   .result-list > .result .result-details {
+    grid-template-columns: minmax(0, 1fr) minmax(7rem, 1fr) minmax(5.5rem, 1fr) minmax(5.75rem, 1fr) minmax(0, 1.3fr);
     gap: .45rem;
     padding: 0;
     border: 0;
   }
   .result-list > .result .result-details dd { font-size: .85rem; line-height: 1.35; }
+  .result-list > .result .company-incorporated { white-space: nowrap; }
   .result-list > .result .duplicate-note { font-size: .75rem; margin-top: .27rem; }
 }
 
