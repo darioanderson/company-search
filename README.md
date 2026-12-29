@@ -12,10 +12,6 @@ You can search by company number, current name, or former name. You can also bro
 
 ![Desktop Manthan Logistics results with filters and a shared heading for duplicate company names](docs/screenshots/company-search-results.png)
 
-**Mobile suggestions** for `genar stel`, showing Girnar Steels as the first suggestion.
-
-![Mobile company search showing Girnar Steels suggestions for genar stel](docs/screenshots/company-search-suggestions-mobile.png)
-
 ## Run and test
 
 Install Node.js 24 and npm. Run these commands from the project folder.
