@@ -41,6 +41,8 @@ output directory. The app needs no environment variables or backend. [Vite on Ve
 
 ## Use of AI
 
+[Read the redacted AI chat transcript](ai-chats/company-search-transcript.md).
+
 ### Who did what
 
 - I used ChatGPT to help me understand the task, study the data, plan the project, write most of the prompts, and review each version, while Codex wrote the code, the tests, and most of this README.
