@@ -59,8 +59,8 @@ The AI chats for this project are in the [`ai-chats`](ai-chats/) folder.
 
 ### Who did what
 
-- **Claude** helped me understand the task, study the data, plan the project, write most of the prompts, and review each version. It also wrote this section and made the last README edits.
-- **Codex** wrote the code, the tests, and most of the rest of this README.
+- **Claude** helped me understand the task, study the data, plan the project, write most of the prompts, and review each version. It also wrote this section and made the last small fixes to the suggestion code.
+- **Codex** wrote most of the code, the tests, and most of the rest of this README.
 - **I** ran the process, passed results between the two, asked for changes, and questioned some of the choices.
 
 ### Planning
@@ -84,7 +84,7 @@ For most search bugs, Codex wrote a failing test first and then fixed the code.
 - **Sorting.** I asked for **Newest first** and **Highest paid-up capital** so I could compare the same set of matches by incorporation date or capital.
 - **Search from the first letter.** I questioned the rule that blocked one-letter searches because people start typing before they know the whole name. One or two letters now match only the start of a current company name. From three letters on, search also looks inside names and ranks names that start with the query first.
 - **Suggestions for misspellings.** I found that `genar` did not lead to Girnar and asked for suggestions that compare each typed word separately. The dropdown now suggests Girnar for `genar` and Girnar Steels for `genar stel`.
-- **Keep suggestions after a typo.** I noticed that typing `man` showed Manthan, but adding an `x` made every suggestion disappear. When the regular rules give a word no score, the dropdown now checks the start of the company’s first word. That keeps Manthan visible for `manx` while giving stronger matches priority.
+- **Keep suggestions after a typo.** I noticed that typing `man` showed Manthan, but adding an `x` made every suggestion disappear. When the regular rules give a word no score, the dropdown now checks the start of the company’s first word. That keeps Manthan visible for `manx` while giving stronger matches priority. I later found the same problem with two letters, so `bx` now still shows Bluepeak.
 - **Make the results easier to compare.** I asked Codex to shorten the desktop header, make duplicate records easier to compare on phones, and keep the duplicate-name note visible. The revised layout fits more results on screen and pins the note while you scroll through a group.
 
 ### How it was checked
